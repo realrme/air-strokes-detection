@@ -1,0 +1,11 @@
+[project]
+name = "airstroke"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "mediapipe>=1.3.0",
+    "numpy>=2.5.5",
+    "opencc-python-reimplemented>=0.1.7",
+    "opencv-python>=5.1.0.95",
+    "torch>=2.15.0",
+]

@@ -1,0 +1,8 @@
+{
+ "mmah_total_entries": 9574,
+ "cjk_unified_basic": 9534,
+ "usable_in_traditional": 7154,
+ "traditional_only": 2122,
+ "simplified_only": 2380,
+ "method": "Count Make Me a Hanzi characters usable as Traditional Chinese, using OpenCC character mappings."
+}

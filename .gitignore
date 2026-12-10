@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/raw/
+data/synthetic/
+# personal recordings (landmarks of people) stay local unless consent allows sharing
+data/recordings/
+models/*.task
+results/models/*.pt
