@@ -49,14 +49,16 @@ uv run python scripts/run_baselines.py       # B-pen + B-char, seeds 0,1,2
 ## Record real samples (needs camera permission for the terminal app)
 
 ```bash
-uv run python scripts/capture.py --writer W01 --reps 3
+uv run python scripts/capture.py --writer W01 --level novice --reps 3
 uv run python scripts/eval_real.py
 ```
 
 Write each character with the index finger. While drawing a stroke, hold the
 trackpad button down inside the preview window with the other hand, and
 release it while moving between strokes; this gives per-frame pen-state
-labels. SPACE starts/stops a sample, `r` redoes it, `q` quits. Only hand
+labels. A panel at the top right animates the target character stroke by
+stroke (numbered, from Make Me a Hanzi), so a writer who cannot write Chinese
+can copy it; `--level` records the writer's skill. SPACE starts/stops a sample, `r` redoes it, `q` quits. Only hand
 landmarks are saved, never video.
 
 ## Baselines

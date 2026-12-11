@@ -5,6 +5,10 @@ index finger of your writing hand, hold the trackpad / mouse button down inside
 the preview window with the other hand; release it when you move between
 strokes. The button state is stored per frame as the pen label.
 
+A stroke-order guide (top-right) animates the target character stroke by
+stroke from Make Me a Hanzi, so writers who cannot write Chinese can copy it.
+Use --level to record the writer's skill (novice / learner / fluent).
+
 Keys (preview window focused):
   SPACE  start / stop recording the current sample (stop = save)
   r      discard the current sample and redo it
@@ -28,6 +32,8 @@ import numpy as np
 from mediapipe.tasks.python import BaseOptions, vision
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from airstroke.hanzi import medians  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--writer", required=True)
@@ -37,6 +43,9 @@ ap.add_argument("--camera", type=int, default=0)
 ap.add_argument("--width", type=int, default=1280)
 ap.add_argument("--height", type=int, default=720)
 ap.add_argument("--fps", type=int, default=30)
+ap.add_argument("--level", default="novice", choices=["novice", "learner", "fluent"],
+                help="writer's Chinese writing skill, stored with every sample")
+ap.add_argument("--no-guide", action="store_true", help="hide the stroke-order guide")
 a = ap.parse_args()
 
 chars = [c.strip() for c in open(ROOT / a.chars, encoding="utf-8") if c.strip()]
@@ -77,11 +86,40 @@ def on_mouse(event, x, y, flags, param):
         state["button"] = False
 
 
+GUIDE_COLORS = [(0, 0, 230), (0, 140, 255), (0, 200, 200), (0, 180, 0), (200, 160, 0),
+                (230, 0, 0), (200, 0, 160), (120, 60, 200)]
+
+
+def draw_guide(frame, ch, t, box=300, per_stroke=0.8, hold=1.5):
+    """Top-right panel: the target character with numbered, animated stroke order."""
+    h, w = frame.shape[:2]
+    x0, y0 = w - box - 20, 60
+    sub = frame[y0:y0 + box, x0:x0 + box]
+    sub[:] = (sub * 0.25 + 255 * 0.75).astype(np.uint8)
+    strokes = medians(ch)
+    cycle = len(strokes) * per_stroke + hold
+    tc = t % cycle
+    for k, s in enumerate(strokes):
+        pts = np.int32(s * box * 0.9 + box * 0.05) + [x0, y0]
+        cv2.polylines(frame, [pts], False, (200, 200, 200), 6, cv2.LINE_AA)
+    for k, s in enumerate(strokes):
+        pts = np.int32(s * box * 0.9 + box * 0.05) + [x0, y0]
+        done = (tc - k * per_stroke) / per_stroke
+        if done <= 0:
+            break
+        n = max(2, int(len(pts) * min(done, 1.0)))
+        col = GUIDE_COLORS[k % len(GUIDE_COLORS)]
+        cv2.polylines(frame, [pts[:n]], False, col, 6, cv2.LINE_AA)
+        cv2.circle(frame, tuple(pts[0]), 11, col, -1)
+        cv2.putText(frame, str(k + 1), tuple(pts[0] + [-6, 5]), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 255), 1)
+    cv2.putText(frame, f"{len(strokes)} strokes", (x0, y0 + box + 22), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
+
+
 WIN = "AirStroke capture"
 cv2.namedWindow(WIN)
 cv2.setMouseCallback(WIN, on_mouse)
 
-session = {"writer": a.writer, "start": time.strftime("%Y-%m-%d %H:%M:%S"), "samples": []}
+session = {"writer": a.writer, "level": a.level, "guided": not a.no_guide, "start": time.strftime("%Y-%m-%d %H:%M:%S"), "samples": []}
 t_start = time.perf_counter()
 recording, buf, trail = False, None, []
 qi = 0
@@ -116,6 +154,8 @@ while qi < len(queue):
     msg = f"[{qi + 1}/{len(queue)}] char #{chars.index(ch)} '{pinyin.get(ch, '?')}' rep {rep + 1}  " \
           f"{'REC' if recording else 'SPACE=start'}  pen={'DOWN' if state['button'] else 'up'}  mp={mp_ms:.0f}ms"
     cv2.putText(frame, msg, (20, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 255) if recording else (255, 255, 255), 2)
+    if not a.no_guide:
+        draw_guide(frame, ch, time.perf_counter() - t_start)
     cv2.imshow(WIN, frame)
     key = cv2.waitKey(1) & 0xFF
     if key == ord("q"):
@@ -130,7 +170,7 @@ while qi < len(queue):
             n = len(buf["t_ms"])
             dur = (buf["t_ms"][-1] - buf["t_ms"][0]) / 1000 if n > 1 else 0
             path = out_dir / f"{chars.index(ch):02d}_{rep}.npz"
-            np.savez_compressed(path, char=ch, writer=a.writer, rep=rep, frame_w=w, frame_h=h,
+            np.savez_compressed(path, char=ch, writer=a.writer, level=a.level, guided=not a.no_guide, rep=rep, frame_w=w, frame_h=h,
                                 t_ms=np.array(buf["t_ms"]), landmarks=np.stack(buf["lm"]),
                                 pen=np.array(buf["pen"], np.int8), mp_ms=np.array(buf["mp_ms"], np.float32))
             info = {"file": path.name, "char": ch, "rep": rep, "frames": n,
