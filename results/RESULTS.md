@@ -29,23 +29,24 @@ Thresholds hi=2.1, lo=0.9 (x median speed), no smoothing, fit on 400 train sampl
 | training time per seed (40 epochs, CPU) | 741-806 s |
 
 ## B-img (trajectory image + 2D CNN, 94,410 params), synthetic test set, seeds 0/1/2
-Measured 2026-12-13 in a cloud Linux container (Intel Xeon 2.3 GHz, 4 vCPU, Python 3.13, PyTorch CPU),
-NOT on the MacBook Air M1, so the timing rows are not comparable with B-char yet.
+Measured 2026-12-14 on the MacBook Air M1 (8 GB), Python 3.12.4, PyTorch 2.15.0, CPU only.
 Source: `results/bimg_synthetic.json` (produced by `scripts/run_bimg.py`).
 | metric | value |
 |---|---|
-| top-1 | 99.40% +- 0.08 |
+| top-1 | 99.53% +- 0.12 (seeds 99.50 / 99.40 / 99.70) |
 | top-5 | 100% |
-| inference latency, 1 sample incl. rendering, CPU (cloud) | 1.19 ms median |
-| training time per seed (30 epochs, CPU, cloud) | 101-106 s |
+| inference latency, 1 sample incl. rendering, CPU | 1.19 ms median |
+| training time per seed (30 epochs, CPU) | 154-165 s |
+An earlier run in a Linux cloud container (Xeon, 4 vCPU) gave 99.40% +- 0.08; the M1 run replaces it.
 Input: 64x64 image of the whole fingertip path drawn as one continuous line
 (no pen state, stroke order or timing). Same data and splits as B-char.
-Errors are almost only 未 <-> 末 (per-class top-1 95-99%), the pair that differs only in the
-relative length of the two horizontal strokes; B-char (which sees the time order) separates them better.
+Errors are mostly 未 read as 末 (未 per-class top-1 96-98%); the two differ only in the
+relative length of the two horizontal strokes.
 Example images: `results/figures/bimg_examples.png`.
 
 ## System speed (FPS / latency), live camera
-Not measured yet. `scripts/bench_pipeline.py` measures camera FPS, pipeline FPS, per-frame
+Not measured yet: on 2026-12-14 the camera could not be opened from the Claude app on the Mac
+(macOS camera permission not granted). `scripts/bench_pipeline.py` measures camera FPS, pipeline FPS, per-frame
 latency (frame read -> hand landmarks ready), MediaPipe time and end-of-character -> result
 latency (B-pen + B-char + B-img) and writes `results/system_latency.json`. It needs the laptop
 camera, so it must run on the MacBook. A code check in the cloud container (no camera, no hand
