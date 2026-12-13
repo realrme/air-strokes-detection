@@ -56,6 +56,7 @@ Source: `results/system_latency.json` (produced by `scripts/bench_pipeline.py --
 | MediaPipe hand landmarks | 14.7 ms | 31.1 ms |
 | recognition, B-pen + B-char + B-img together (n = 6 characters) | 9.8 ms | 83.3 ms |
 | last frame of a character -> label shown | 43.5 ms | 151.2 ms |
+Targets (>= 20 FPS, <= 300 ms) are both met, FPS only just.
 Notes: the recognizers run once per finished character, not per frame, so FPS is the same for
 all baselines and is limited by per-frame processing (MediaPipe + drawing). Recognition is timed
 for all three together; per-baseline single-sample times are in the B-char / B-img tables (both
