@@ -15,6 +15,7 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from airstroke.baselines import CharCNN, pad_batch, pen_rule  # noqa: E402
+from airstroke.bimg import ImgCNN, render, to_tensor  # noqa: E402
 from airstroke.features import frame_features  # noqa: E402
 from airstroke.metrics import boundary_f1, frame_f1, topk  # noqa: E402
 
@@ -77,7 +78,21 @@ for seed in [int(x) for x in a.seeds.split(",")]:
 res["B-char"] = {"top1_mean": float(np.mean([r["top1"] for r in runs])), "top1_std": float(np.std([r["top1"] for r in runs])),
                  "top5_mean": float(np.mean([r["top5"] for r in runs])), "runs": runs,
                  "truth": [chars[i] for i in y]}
+if (ROOT / "results/models/bimg_seed0.pt").exists():
+    X = to_tensor([render(s["xy"]) for s in S])
+    iruns = []
+    for seed in [int(x) for x in a.seeds.split(",")]:
+        m = ImgCNN(len(chars)); m.load_state_dict(torch.load(ROOT / f"results/models/bimg_seed{seed}.pt")); m.eval()
+        with torch.no_grad():
+            lg = m(X).numpy()
+        iruns.append({"seed": seed, "top1": topk(lg, y, 1), "top5": topk(lg, y, 5),
+                      "pred": [chars[i] for i in lg.argmax(1)]})
+    res["B-img"] = {"top1_mean": float(np.mean([r["top1"] for r in iruns])),
+                    "top1_std": float(np.std([r["top1"] for r in iruns])),
+                    "top5_mean": float(np.mean([r["top5"] for r in iruns])), "runs": iruns}
 out = ROOT / "results/baseline_real.json"
 json.dump(res, open(out, "w"), ensure_ascii=False, indent=1)
-print(json.dumps({k: v for k, v in res.items() if k != "B-char"}, ensure_ascii=False, indent=1))
-print("B-char top1", res["B-char"]["top1_mean"], "top5", res["B-char"]["top5_mean"])
+print(json.dumps({k: v for k, v in res.items() if k not in ("B-char", "B-img")}, ensure_ascii=False, indent=1))
+for k in ("B-char", "B-img"):
+    if k in res:
+        print(k, "top1", res[k]["top1_mean"], "top5", res[k]["top5_mean"])

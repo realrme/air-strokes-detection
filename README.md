@@ -26,6 +26,8 @@ scripts/
   make_synthetic.py      build writer-disjoint train/val/test
   plot_synthetic.py      figure of synthetic samples
   run_baselines.py       fit/train baselines, write results/baseline_synthetic.json
+  run_bimg.py            train/eval B-img (trajectory image + 2D CNN), write results/bimg_synthetic.json
+  bench_pipeline.py      live camera FPS / latency, write results/system_latency.json
   capture.py             record own air-writing with the camera (clutch pen labels)
   eval_real.py           evaluate baselines on recordings -> results/baseline_real.json
   count_traditional.py   count Make Me a Hanzi chars usable as Traditional (OpenCC)
@@ -44,6 +46,8 @@ uv sync                      # Python 3.12, versions pinned in uv.lock / require
 ```bash
 uv run python scripts/make_synthetic.py      # 10 chars, 40/10/20 writers x 5 reps, seed 2569
 uv run python scripts/run_baselines.py       # B-pen + B-char, seeds 0,1,2
+uv run python scripts/run_bimg.py            # B-img, seeds 0,1,2
+uv run python scripts/bench_pipeline.py      # 30 s live camera: move your index finger as if writing
 ```
 
 ## Record real samples (needs camera permission for the terminal app)
@@ -68,6 +72,9 @@ landmarks are saved, never video.
   on 400 training samples to maximize boundary F1 (+-3 frames).
 - **B-char**: 1D-CNN (4 conv layers, masked mean pooling) on per-frame
   features, character label only, no stroke or pen supervision.
+- **B-img**: the whole fingertip path rendered as one 64x64 line image,
+  classified by a small 2D CNN (offline-handwriting style; no pen state,
+  stroke order or timing).
 
 ## Data and assumptions
 
