@@ -45,13 +45,22 @@ relative length of the two horizontal strokes.
 Example images: `results/figures/bimg_examples.png`.
 
 ## System speed (FPS / latency), live camera
-Not measured yet: on 2026-12-14 the camera could not be opened from the Claude app on the Mac
-(macOS camera permission not granted). `scripts/bench_pipeline.py` measures camera FPS, pipeline FPS, per-frame
-latency (frame read -> hand landmarks ready), MediaPipe time and end-of-character -> result
-latency (B-pen + B-char + B-img) and writes `results/system_latency.json`. It needs the laptop
-camera, so it must run on the MacBook. A code check in the cloud container (no camera, no hand
-in the frames) gave recognition time 2.1 ms median for B-pen + B-char + B-img on one synthetic
-trajectory; this is not a system measurement.
+Measured 2026-12-14 01:04 (Taipei) on the MacBook Air M1 with `scripts/bench_pipeline.py --seconds 30`
+(numbers as reported from `results/system_latency.json` on that machine; the JSON is not committed yet).
+Camera 1280x720, preview window on, 613 frames, hand detected in 65% of frames.
+| metric | median | p95 |
+|---|---|---|
+| camera FPS | 29.6 | |
+| pipeline FPS (camera -> MediaPipe hand landmarks -> overlay) | 20.4 | |
+| per-frame latency (frame read -> landmarks + overlay) | 31.2 ms | 49.1 ms |
+| MediaPipe hand landmarks | 14.7 ms | 31.1 ms |
+| recognition, B-pen + B-char + B-img together (n = 6) | 9.8 ms | 83.3 ms |
+| last frame of a character -> label shown | 43.5 ms | 151.2 ms |
+Targets (>= 20 FPS, <= 300 ms) are both met, FPS only just.
+- FPS is the same for all baselines: recognizers run once per finished character, not per frame.
+  The gap from 29.6 to 20.4 FPS is per-frame processing (MediaPipe + drawing).
+- The recognition p95 rests on 6 characters and probably includes the first (warm-up) PyTorch call.
+  A longer run (`--seconds 60`) and `--no-preview` would give steadier, preview-free numbers.
 
 ## How to read these numbers
 - B-char and B-img are near 100% because train and test come from the same synthetic generator
@@ -59,4 +68,3 @@ trajectory; this is not a system measurement.
   real recordings (`scripts/eval_real.py`), not yet done.
 - B-pen depends on the assumed pen-up/pen-down speed ratio (1.0 to 2.5) in the generator;
   it must be re-measured on real recordings with clutch labels.
-- FPS and end-to-end latency with the camera are not measured yet (run `scripts/bench_pipeline.py` on the MacBook).
