@@ -1,0 +1,82 @@
+{
+ "writer": "W02",
+ "level": "novice",
+ "guided": true,
+ "pen_source": "gesture",
+ "start": "2026-12-22 23:42:41",
+ "end": "2026-12-23 01:34:47",
+ "samples": [
+  {
+   "file": "18_0.npz",
+   "char": "甲",
+   "rep": 0,
+   "frames": 114,
+   "fps": 15.83,
+   "hand_detected": 1.0,
+   "pen_down_frames": 33
+  },
+  {
+   "file": "19_0.npz",
+   "char": "申",
+   "rep": 0,
+   "frames": 349,
+   "fps": 17.07,
+   "hand_detected": 1.0,
+   "pen_down_frames": 174
+  },
+  {
+   "file": "20_0.npz",
+   "char": "未",
+   "rep": 0,
+   "frames": 367,
+   "fps": 15.46,
+   "hand_detected": 0.9155313351498637,
+   "pen_down_frames": 146
+  },
+  {
+   "file": "21_0.npz",
+   "char": "末",
+   "rep": 0,
+   "frames": 285,
+   "fps": 15.39,
+   "hand_detected": 0.9333333333333333,
+   "pen_down_frames": 129
+  },
+  {
+   "file": "22_0.npz",
+   "char": "本",
+   "rep": 0,
+   "frames": 310,
+   "fps": 15.94,
+   "hand_detected": 0.9258064516129032,
+   "pen_down_frames": 152
+  },
+  {
+   "file": "23_0.npz",
+   "char": "木",
+   "rep": 0,
+   "frames": 321,
+   "fps": 15.11,
+   "hand_detected": 0.9875389408099688,
+   "pen_down_frames": 132
+  },
+  {
+   "file": "24_0.npz",
+   "char": "中",
+   "rep": 0,
+   "frames": 71,
+   "fps": 17.74,
+   "hand_detected": 1.0,
+   "pen_down_frames": 26
+  },
+  {
+   "file": "25_0.npz",
+   "char": "東",
+   "rep": 0,
+   "frames": 679,
+   "fps": 15.59,
+   "hand_detected": 0.9896907216494846,
+   "pen_down_frames": 280
+  }
+ ]
+}

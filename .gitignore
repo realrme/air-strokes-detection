@@ -5,6 +5,8 @@ __pycache__/
 data/raw/
 data/synthetic/
 # personal recordings (landmarks of people) stay local unless consent allows sharing
-data/recordings/
+data/recordings/*
+# W02 consented to sharing (landmarks only, pseudonymous id)
+!data/recordings/W02/
 models/*.task
 results/models/*.pt
