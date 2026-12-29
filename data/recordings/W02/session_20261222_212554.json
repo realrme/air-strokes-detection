@@ -1,0 +1,172 @@
+{
+ "writer": "W02",
+ "level": "novice",
+ "guided": true,
+ "pen_source": "gesture",
+ "start": "2026-12-22 20:20:52",
+ "end": "2026-12-22 21:25:54",
+ "samples": [
+  {
+   "file": "00_0.npz",
+   "char": "人",
+   "rep": 0,
+   "frames": 5,
+   "fps": 19.14,
+   "hand_detected": 1.0,
+   "pen_down_frames": 5
+  },
+  {
+   "file": "01_0.npz",
+   "char": "入",
+   "rep": 0,
+   "frames": 140,
+   "fps": 15.13,
+   "hand_detected": 0.6785714285714286,
+   "pen_down_frames": 60
+  },
+  {
+   "file": "02_0.npz",
+   "char": "八",
+   "rep": 0,
+   "frames": 253,
+   "fps": 15.26,
+   "hand_detected": 0.6600790513833992,
+   "pen_down_frames": 58
+  },
+  {
+   "file": "03_0.npz",
+   "char": "大",
+   "rep": 0,
+   "frames": 254,
+   "fps": 14.99,
+   "hand_detected": 1.0,
+   "pen_down_frames": 72
+  },
+  {
+   "file": "04_0.npz",
+   "char": "天",
+   "rep": 0,
+   "frames": 411,
+   "fps": 15.1,
+   "hand_detected": 0.9367396593673966,
+   "pen_down_frames": 152
+  },
+  {
+   "file": "05_0.npz",
+   "char": "夫",
+   "rep": 0,
+   "frames": 335,
+   "fps": 15.09,
+   "hand_detected": 0.7701492537313432,
+   "pen_down_frames": 145
+  },
+  {
+   "file": "06_0.npz",
+   "char": "太",
+   "rep": 0,
+   "frames": 334,
+   "fps": 15.19,
+   "hand_detected": 0.9970059880239521,
+   "pen_down_frames": 151
+  },
+  {
+   "file": "07_0.npz",
+   "char": "犬",
+   "rep": 0,
+   "frames": 256,
+   "fps": 14.99,
+   "hand_detected": 1.0,
+   "pen_down_frames": 124
+  },
+  {
+   "file": "08_0.npz",
+   "char": "土",
+   "rep": 0,
+   "frames": 244,
+   "fps": 15.02,
+   "hand_detected": 0.8360655737704918,
+   "pen_down_frames": 144
+  },
+  {
+   "file": "09_0.npz",
+   "char": "士",
+   "rep": 0,
+   "frames": 267,
+   "fps": 15.52,
+   "hand_detected": 1.0,
+   "pen_down_frames": 127
+  },
+  {
+   "file": "10_0.npz",
+   "char": "王",
+   "rep": 0,
+   "frames": 447,
+   "fps": 15.13,
+   "hand_detected": 0.9440715883668904,
+   "pen_down_frames": 195
+  },
+  {
+   "file": "11_0.npz",
+   "char": "主",
+   "rep": 0,
+   "frames": 400,
+   "fps": 15.56,
+   "hand_detected": 1.0,
+   "pen_down_frames": 194
+  },
+  {
+   "file": "12_0.npz",
+   "char": "玉",
+   "rep": 0,
+   "frames": 356,
+   "fps": 15.38,
+   "hand_detected": 1.0,
+   "pen_down_frames": 178
+  },
+  {
+   "file": "13_0.npz",
+   "char": "日",
+   "rep": 0,
+   "frames": 307,
+   "fps": 15.09,
+   "hand_detected": 1.0,
+   "pen_down_frames": 134
+  },
+  {
+   "file": "14_0.npz",
+   "char": "曰",
+   "rep": 0,
+   "frames": 379,
+   "fps": 15.13,
+   "hand_detected": 1.0,
+   "pen_down_frames": 196
+  },
+  {
+   "file": "15_0.npz",
+   "char": "目",
+   "rep": 0,
+   "frames": 332,
+   "fps": 15.06,
+   "hand_detected": 1.0,
+   "pen_down_frames": 178
+  },
+  {
+   "file": "16_0.npz",
+   "char": "田",
+   "rep": 0,
+   "frames": 438,
+   "fps": 15.11,
+   "hand_detected": 1.0,
+   "pen_down_frames": 215
+  },
+  {
+   "file": "17_0.npz",
+   "char": "由",
+   "rep": 0,
+   "frames": 288,
+   "fps": 14.99,
+   "hand_detected": 0.9479166666666666,
+   "pen_down_frames": 128
+  }
+ ]
+}
